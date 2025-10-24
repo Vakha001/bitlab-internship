@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                                http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+
+
+<changeSet id="insert-chapters" author="vakha">
+        <insert tableName="t_chapters">
+            <column name="id" value="1"/>
+            <column name="name" value="Основы Java"/>
+            <column name="description" value="Первая глава курса Java — знакомство с языком и синтаксисом"/>
+            <column name="chapter_order" valueNumeric="1"/>
+            <column name="course_id" valueNumeric="1"/>
+            <column name="created_at" valueDate="2025-10-16T10:05:00"/>
+            <column name="updated_at" valueDate="2025-10-16T10:05:00"/>
+        </insert>
+
+        <insert tableName="t_chapters">
+            <column name="id" value="2"/>
+            <column name="name" value="ООП в Java"/>
+            <column name="description" value="Основные принципы объектно-ориентированного программирования в Java"/>
+            <column name="chapter_order" valueNumeric="2"/>
+            <column name="course_id" valueNumeric="1"/>
+            <column name="created_at" valueDate="2025-10-16T10:05:00"/>
+            <column name="updated_at" valueDate="2025-10-16T10:05:00"/>
+        </insert>
+
+        <insert tableName="t_chapters">
+            <column name="id" value="3"/>
+            <column name="name" value="Основы Django"/>
+            <column name="description" value="Создание первых проектов и моделей в Django"/>
+            <column name="chapter_order" valueNumeric="1"/>
+            <column name="course_id" valueNumeric="2"/>
+            <column name="created_at" valueDate="2025-10-16T10:10:00"/>
+            <column name="updated_at" valueDate="2025-10-16T10:10:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
