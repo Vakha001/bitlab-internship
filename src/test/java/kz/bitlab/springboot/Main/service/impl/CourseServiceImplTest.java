@@ -14,7 +14,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class CourseImplTest {
+class CourseServiceImplTest {
 
     @Mock
     private CourseRepository courseRepository;
@@ -23,7 +23,7 @@ class CourseImplTest {
     private CourseMapper courseMapper;
 
     @InjectMocks
-    private CourseImpl courseService;
+    private CourseServiceImpl courseService;
 
     private Course course;
     private CourseDTO courseDTO;

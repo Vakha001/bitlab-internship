@@ -20,7 +20,7 @@ class ChapterImplTest {
     private ChapterMapper chapterMapper;
 
     @InjectMocks
-    private ChapterImpl chapterService;
+    private ChapterServiceImpl chapterService;
 
     private Chapter chapter;
     private ChapterDTO chapterDTO;

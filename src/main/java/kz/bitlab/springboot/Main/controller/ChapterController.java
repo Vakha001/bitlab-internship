@@ -5,6 +5,7 @@ import kz.bitlab.springboot.Main.service.ChapterService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,6 +31,7 @@ public class ChapterController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ChapterDTO> addChapter(@RequestBody ChapterDTO chapterDTO) {
         log.info("Creating new chapter");
         log.debug("Chapter data: {}", chapterDTO);
@@ -37,6 +39,7 @@ public class ChapterController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ChapterDTO> updateChapter(@PathVariable Long id, @RequestBody ChapterDTO chapterDTO) {
         log.info("Updating chapter with ID {}", id);
         log.debug("Updated data: {}", chapterDTO);
@@ -44,6 +47,7 @@ public class ChapterController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteChapter(@PathVariable Long id) {
         log.info("Deleting chapter with ID {}", id);
         chapterService.deleteChapter(id);

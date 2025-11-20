@@ -5,6 +5,7 @@ import kz.bitlab.springboot.Main.service.CourseService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,6 +31,7 @@ public class CourseController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CourseDTO> addCourse(@RequestBody CourseDTO courseDTO) {
         log.info("Creating new course");
         log.debug("Course data: {}", courseDTO);
@@ -37,6 +39,7 @@ public class CourseController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CourseDTO> updateCourse(@PathVariable Long id, @RequestBody CourseDTO courseDTO) {
         log.info("Updating course with ID {}", id);
         log.debug("Updated data: {}", courseDTO);
@@ -44,6 +47,7 @@ public class CourseController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCourse(@PathVariable Long id) {
         log.info("Deleting course with ID {}", id);
         courseService.deleteCourse(id);

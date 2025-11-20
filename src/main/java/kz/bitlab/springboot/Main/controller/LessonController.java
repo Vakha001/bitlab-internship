@@ -5,6 +5,7 @@ import kz.bitlab.springboot.Main.service.LessonService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,6 +31,7 @@ public class LessonController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<LessonDTO> addLesson(@RequestBody LessonDTO lessonDTO) {
         log.info("Creating new lesson");
         log.debug("Lesson data: {}", lessonDTO);
@@ -37,6 +39,7 @@ public class LessonController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<LessonDTO> updateLesson(@PathVariable Long id, @RequestBody LessonDTO lessonDTO) {
         log.info("Updating lesson with ID {}", id);
         log.debug("Updated data: {}", lessonDTO);
@@ -44,6 +47,7 @@ public class LessonController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteLesson(@PathVariable Long id) {
         log.info("Deleting lesson with ID {}", id);
         lessonService.deleteLesson(id);
